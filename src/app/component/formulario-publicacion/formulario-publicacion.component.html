@@ -1,68 +1,71 @@
 <!-- Título -->
-<ion-item>
-  <ion-input
-    [(ngModel)]="tituloStr"
-    required="required"
-    minlength="5"
-    name="titulo"
-    #tituloInput="ngModel"
-    label="Título"
-    placeholder="Ingrese un título"
+<h2>{{ tituloFormulario }}</h2>
+<form>
+  <ion-item>
+    <ion-input
+      [(ngModel)]="tituloStr"
+      required="required"
+      minlength="5"
+      name="titulo"
+      #tituloInput="ngModel"
+      label="Título"
+      placeholder="Ingrese un título"
+    >
+    </ion-input>
+  </ion-item>
+  <ion-text color="danger" [hidden]="tituloInput.valid || tituloInput.pristine">
+    <p>El título es obligatorio y debe tener al menos 5 caracteres</p>
+  </ion-text>
+
+  <!-- Descripción -->
+  <ion-item>
+    <ion-textarea
+      [(ngModel)]="descripcionStr"
+      required="required"
+      name="descripcion"
+      minlength="20"
+      #descripcionInput="ngModel"
+      label="Descripción"
+      labelPlacement="stacked"
+      placeholder="Ingrese una descripción"
+      rows="5"
+    >
+    </ion-textarea>
+  </ion-item>
+  <ion-text
+    color="danger"
+    [hidden]="descripcionInput.valid || descripcionInput.pristine"
   >
-  </ion-input>
-</ion-item>
-<ion-text color="danger" [hidden]="tituloInput.valid || tituloInput.pristine">
-  <p>El título es obligatorio y debe tener al menos 5 caracteres</p>
-</ion-text>
+    <p>La descripción es obligatoria y debe tener al menos 20 caracteres</p>
+  </ion-text>
 
-<!-- Descripción -->
-<ion-item>
-  <ion-textarea
-    [(ngModel)]="descripcionStr"
-    required="required"
-    name="descripcion"
-    minlength="20"
-    #descripcionInput="ngModel"
-    label="Descripción"
-    labelPlacement="stacked"
-    placeholder="Ingrese una descripción"
-    rows="5"
+  <!-- Foto -->
+  <ion-item lines="none">
+    <ion-label>Foto</ion-label>
+  </ion-item>
+  <ion-item>
+    <ion-button (click)="tomarFoto()">Tomar Foto</ion-button>
+  </ion-item>
+  <ion-text color="medium">
+    <p>* Es obligatorio tomar una foto para poder guardar la publicación</p>
+  </ion-text>
+
+  <!-- Vista previa -->
+  <div id="container">
+    <img
+      *ngIf="fotoStr"
+      class="preview-img"
+      [src]="'data:image/jpeg;base64,' + fotoStr"
+    />
+  </div>
+
+  <!-- Botón -->
+  <ion-button
+    [disabled]="!tituloInput.valid || !descripcionInput.valid || !fotoStr"
+    (click)="onClick()"
+    expand="block"
+    class="ion-margin-top"
   >
-  </ion-textarea>
-</ion-item>
-<ion-text
-  color="danger"
-  [hidden]="descripcionInput.valid || descripcionInput.pristine"
->
-  <p>La descripción es obligatoria y debe tener al menos 20 caracteres</p>
-</ion-text>
-
-<!-- Foto -->
-<ion-item lines="none">
-  <ion-label>Foto</ion-label>
-</ion-item>
-<ion-item>
-  <ion-button (click)="tomarFoto()">Tomar Foto</ion-button>
-</ion-item>
-<ion-text color="medium">
-  <p>* Es obligatorio tomar una foto para poder guardar la publicación</p>
-</ion-text>
-
-<!-- Vista previa -->
-<div id="container">
-  <img
-    *ngIf="fotoStr"
-    class="preview-img"
-    [src]="'data:image/jpeg;base64,' + fotoStr"
-  />
-</div>
-
-<!-- Botón -->
-<ion-button
-  [disabled]="!tituloInput.valid || !descripcionInput.valid || !fotoStr"
-  (click)="onClick()"
-  expand="block"
-  class="ion-margin-top"
->
-  Guardar
-</ion-button>
+    Guardar
+  </ion-button>
+</form>

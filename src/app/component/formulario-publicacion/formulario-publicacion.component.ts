@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import {
   IonInput,
   IonItem,
@@ -32,6 +32,7 @@ import { addOutline } from 'ionicons/icons';
 })
 export class FormularioPublicacionComponent implements OnInit {
   @Output() onCreate = new EventEmitter<Publicacion>();
+  @Input() tituloFormulario: string = 'Titulo';
   tituloStr: string = '';
   descripcionStr: string = '';
   fotoStr: string = '';
